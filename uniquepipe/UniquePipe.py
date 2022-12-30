@@ -38,7 +38,7 @@ def hamming_distance(
     a,
     b,
     *,
-    verbose: bool | int | float,
+    verbose: bool | int | float = False,
 ):
     distance = (BitArray(a) ^ BitArray(b)).count(True)
     if verbose:
@@ -53,7 +53,7 @@ def generate_truncated_string_hash(
     *,
     length: int,
     algorithm: str,
-    verbose: bool | int | float,
+    verbose: bool | int | float = False,
     accept_empty: bool = False,
 ) -> bytes:
     string = str(string)  # todo
@@ -77,7 +77,7 @@ def generate_truncated_file_hash(
     *,
     length: int,
     algorithm: str,
-    verbose: bool | int | float,
+    verbose: bool | int | float = False,
     accept_empty: bool = False,
 ):
 
@@ -98,7 +98,7 @@ def generate_pdqhash(
     *,
     length: int,
     algorithm: str,
-    verbose: bool | int | float,
+    verbose: bool | int | float = False,
     accept_empty: bool = False,
 ):
 
@@ -118,7 +118,7 @@ class UniquePipe:
     def __init__(
         self,
         *,
-        verbose: bool | int | float,
+        verbose: bool | int | float = False,
         accept_empty: bool,
         paths: bool,
         distance: None | int = None,
