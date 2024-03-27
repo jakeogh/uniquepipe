@@ -150,7 +150,7 @@ class UniquePipe:
             self.algorithm_function = generate_pdqhash
         else:
             if paths:
-                self.algorithm_function = generate_truncated_file_hash_sha3_256
+                self.algorithm_function = generate_truncated_file_hash
             else:
                 self.algorithm_function = generate_truncated_string_hash
         if self.verbose:
