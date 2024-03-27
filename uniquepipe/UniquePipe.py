@@ -30,6 +30,7 @@ from asserttool import ic
 from bitstring import BitArray
 from eprint import eprint
 from hashtool import rhash_file
+from hashtool import sha3_256_hash_file
 from phashtool.phashtool import HashAlgorithmError
 from phashtool.phashtool import hash_pdqhash
 
@@ -38,7 +39,7 @@ def hamming_distance(
     a,
     b,
     *,
-    verbose: bool | int | float = False,
+    verbose: bool = False,
 ):
     distance = (BitArray(a) ^ BitArray(b)).count(True)
     if verbose:
@@ -53,7 +54,7 @@ def generate_truncated_string_hash(
     *,
     length: int,
     algorithm: str,
-    verbose: bool | int | float = False,
+    verbose: bool = False,
     accept_empty: bool = False,
 ) -> bytes:
     string = str(string)  # todo
@@ -77,10 +78,9 @@ def generate_truncated_file_hash(
     *,
     length: int,
     algorithm: str,
-    verbose: bool | int | float = False,
+    verbose: bool = False,
     accept_empty: bool = False,
 ):
-
     _path = Path(os.fsdecode(path)).resolve()
     digests = rhash_file(
         path=_path,
@@ -93,15 +93,29 @@ def generate_truncated_file_hash(
     return digest.digest[0:length]
 
 
+def generate_truncated_file_hash_sha3_256(
+    path: Path,
+    *,
+    length: int,
+    verbose: bool = False,
+    accept_empty: bool = False,
+):
+    _path = Path(os.fsdecode(path)).resolve()
+    digest = sha3_256_hash_file(
+        path=_path,
+    )
+    # digest = binascii.unhexlify(digest.digest)
+    return digest[0:length]
+
+
 def generate_pdqhash(
     path: Path,
     *,
     length: int,
     algorithm: str,
-    verbose: bool | int | float = False,
+    verbose: bool = False,
     accept_empty: bool = False,
 ):
-
     _path = Path(os.fsdecode(path)).resolve()
     digest = hash_pdqhash(
         path=_path,
@@ -118,14 +132,13 @@ class UniquePipe:
     def __init__(
         self,
         *,
-        verbose: bool | int | float = False,
+        verbose: bool = False,
         accept_empty: bool,
         paths: bool,
         distance: None | int = None,
         length: int = 32,
         algorithm: str = "sha3_256",
     ):
-
         self.hashes = set()
         self.length = length
         self.algorithm = algorithm
@@ -137,7 +150,7 @@ class UniquePipe:
             self.algorithm_function = generate_pdqhash
         else:
             if paths:
-                self.algorithm_function = generate_truncated_file_hash
+                self.algorithm_function = generate_truncated_file_hash_sha3_256
             else:
                 self.algorithm_function = generate_truncated_string_hash
         if self.verbose:
