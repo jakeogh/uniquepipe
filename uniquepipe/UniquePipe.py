@@ -35,6 +35,7 @@ from hashtool import sha3_256_hash_file
 from phashtool.phashtool import HashAlgorithmError
 from phashtool.phashtool import hash_pdqhash
 
+ic.disable()
 
 def hamming_distance(
     a,
