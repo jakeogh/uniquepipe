@@ -29,6 +29,7 @@ from pathlib import Path
 from asserttool import ic
 from bitstring import BitArray
 from eprint import eprint
+from globalverbose import gvd
 from hashtool import rhash_file
 from hashtool import sha3_256_hash_file
 from phashtool.phashtool import HashAlgorithmError
@@ -38,11 +39,9 @@ from phashtool.phashtool import hash_pdqhash
 def hamming_distance(
     a,
     b,
-    *,
-    verbose: bool = False,
 ):
     distance = (BitArray(a) ^ BitArray(b)).count(True)
-    if verbose:
+    if gvd:
         eprint(BitArray(a).bin)
         eprint(BitArray(b).bin, distance)
 
@@ -54,7 +53,6 @@ def generate_truncated_string_hash(
     *,
     length: int,
     algorithm: str,
-    verbose: bool = False,
     accept_empty: bool = False,
 ) -> bytes:
     string = str(string)  # todo
@@ -78,14 +76,12 @@ def generate_truncated_file_hash(
     *,
     length: int,
     algorithm: str,
-    verbose: bool = False,
     accept_empty: bool = False,
 ):
     _path = Path(os.fsdecode(path)).resolve()
     digests = rhash_file(
         path=_path,
         algorithms=[algorithm],
-        verbose=verbose,
         disable_locking=False,
     )
     digest = digests[algorithm]
@@ -97,7 +93,6 @@ def generate_truncated_file_hash_sha3_256(
     path: Path,
     *,
     length: int,
-    verbose: bool = False,
     accept_empty: bool = False,
 ):
     _path = Path(os.fsdecode(path)).resolve()
@@ -113,14 +108,12 @@ def generate_pdqhash(
     *,
     length: int,
     algorithm: str,
-    verbose: bool = False,
     accept_empty: bool = False,
 ):
     _path = Path(os.fsdecode(path)).resolve()
     digest = hash_pdqhash(
         path=_path,
         rotations=False,  # todo
-        verbose=verbose,
     )
 
     if digest:
@@ -169,11 +162,9 @@ class UniquePipe:
             length=self.length,
             algorithm=self.algorithm,
             accept_empty=self.accept_empty,
-            verbose=self.verbose,
         )
         distance = None
-        if self.verbose == inf:
-            ic(string_hash)
+        ic(string_hash)
         if self.distance is None:
             if string_hash not in self.hashes:
                 self.hashes.add(string_hash)
@@ -186,13 +177,13 @@ class UniquePipe:
         assert self.distance > 0
         for existing_hash in self.hashes:
             distance = hamming_distance(
-                existing_hash, string_hash, verbose=self.verbose
+                existing_hash, string_hash,
             )
-            if self.verbose == inf:
+            if gvd:
                 eprint(string_hash.hex())
                 eprint(existing_hash.hex(), distance)
             if distance <= self.distance:
-                if self.verbose == inf:
+                if gvd:
                     ic(distance)
                 # it's close to something in the set, so add it to the set, and return False
                 self.hashes.add(string_hash)
@@ -209,9 +200,8 @@ class UniquePipe:
             length=self.length,
             algorithm=self.algorithm,
             accept_empty=self.accept_empty,
-            verbose=self.verbose,
         )
-        if self.verbose == inf:
+        if gvd:
             ic(string_hash)
         self.hashes.remove(string_hash)
 
@@ -221,9 +211,8 @@ class UniquePipe:
             length=self.length,
             algorithm=self.algorithm,
             accept_empty=self.accept_empty,
-            verbose=self.verbose,
         )
-        if self.verbose == inf:
+        if gvd:
             ic(string_hash)
         self.hashes.add(string_hash)
 
@@ -233,9 +222,8 @@ class UniquePipe:
             length=self.length,
             algorithm=self.algorithm,
             accept_empty=self.accept_empty,
-            verbose=self.verbose,
         )
-        if self.verbose == inf:
+        if gvd:
             ic(string_hash)
         if string_hash in self.hashes:
             return True
