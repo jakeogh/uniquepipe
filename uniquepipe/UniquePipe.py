@@ -37,6 +37,7 @@ from phashtool.phashtool import hash_pdqhash
 
 ic.disable()
 
+
 def hamming_distance(
     a,
     b,
@@ -178,7 +179,8 @@ class UniquePipe:
         assert self.distance > 0
         for existing_hash in self.hashes:
             distance = hamming_distance(
-                existing_hash, string_hash,
+                existing_hash,
+                string_hash,
             )
             if gvd:
                 eprint(string_hash.hex())
