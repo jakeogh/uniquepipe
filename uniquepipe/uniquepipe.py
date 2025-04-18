@@ -27,8 +27,9 @@ import click
 from asserttool import ic
 from clicktool import click_add_options
 from clicktool import click_global_options
-from clicktool import tv
+from clicktool import tvicgvd
 from eprint import eprint
+from globalverbose import gvd
 from mptool import output
 from unmp import unmp
 
@@ -80,7 +81,6 @@ def cli(
     ctx,
     duplicates: bool,
     preloads,
-    verbose: bool | int | float,
     verbose_inf: bool,
     count: int,
     exit_on_collision: bool,
@@ -94,12 +94,15 @@ def cli(
     images: bool,
     prepend: bool,
     dict_output: bool,
+    verbose: bool = False,
 ):
 
-    tty, verbose = tv(
+    tty, verbose = tvicgvd(
         ctx=ctx,
         verbose=verbose,
         verbose_inf=verbose_inf,
+        ic=ic,
+        gvd=gvd,
     )
     if images:
         algorithm = "pdqhash"
