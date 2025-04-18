@@ -131,6 +131,7 @@ class UniquePipe:
         verbose: bool = False,
         accept_empty: bool,
         paths: bool,
+        disable_locking: bool,
         distance: None | int = None,
         length: int = 32,
         algorithm: str = "sha3_256",
@@ -141,6 +142,8 @@ class UniquePipe:
         self.verbose = verbose
         self.accept_empty = accept_empty
         self.distance = distance
+        self.disable_locking = disable_locking
+
         if algorithm == "pdqhash":
             assert paths
             self.algorithm_function = generate_pdqhash
@@ -165,6 +168,7 @@ class UniquePipe:
             length=self.length,
             algorithm=self.algorithm,
             accept_empty=self.accept_empty,
+            disable_locking=self.disable_locking,
         )
         distance = None
         ic(string_hash)
