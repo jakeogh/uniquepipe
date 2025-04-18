@@ -78,13 +78,14 @@ def generate_truncated_file_hash(
     *,
     length: int,
     algorithm: str,
+    disable_locking: bool,
     accept_empty: bool = False,
 ):
     _path = Path(os.fsdecode(path)).resolve()
     digests = rhash_file(
         path=_path,
         algorithms=[algorithm],
-        disable_locking=False,
+        disable_locking=disable_locking,
     )
     digest = digests[algorithm]
     # digest = binascii.unhexlify(digest.digest)
