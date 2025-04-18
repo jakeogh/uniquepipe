@@ -63,6 +63,7 @@ def perhaps_invert(thing, *, invert):
 @click.option("--show-skipped", is_flag=True)
 @click.option("--algorithm", type=str, default="sha3_256")
 @click.option("--exit-on-collision", is_flag=True)
+@click.option("--disable-locking", is_flag=True)
 @click.option(
     "--preload",
     "preloads",
@@ -84,6 +85,7 @@ def cli(
     verbose_inf: bool,
     count: int,
     exit_on_collision: bool,
+    disable_locking: bool,
     length: int,
     show_closest_distance: int,
     show_skipped: int,
@@ -120,6 +122,7 @@ def cli(
         accept_empty=accept_empty,
         distance=distance,
         paths=paths,
+        disable_locking=disable_locking,
         verbose=verbose,
     )
     for preload in preloads:
