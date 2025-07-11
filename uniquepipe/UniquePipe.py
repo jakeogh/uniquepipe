@@ -55,7 +55,7 @@ def generate_truncated_string_hash(
     *,
     length: int,
     algorithm: str,
-    disable_locking: bool,  # not used but needs to be here
+    disable_locking: bool = False,  # not used but needs to be here
     accept_empty: bool = False,
 ) -> bytes:
     string = str(string)  # todo
