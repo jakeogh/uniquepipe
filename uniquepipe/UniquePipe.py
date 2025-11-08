@@ -1,37 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf8 -*-
 
-# pylint: disable=useless-suppression             # [I0021]
-# pylint: disable=missing-docstring               # [C0111] docstrings are always outdated and wrong
-# pylint: disable=fixme                           # [W0511] todo is encouraged
-# pylint: disable=line-too-long                   # [C0301]
-# pylint: disable=too-many-instance-attributes    # [R0902]
-# pylint: disable=too-many-lines                  # [C0302] too many lines in module
-# pylint: disable=invalid-name                    # [C0103] single letter var names, name too descriptive
-# pylint: disable=too-many-return-statements      # [R0911]
-# pylint: disable=too-many-branches               # [R0912]
-# pylint: disable=too-many-statements             # [R0915]
-# pylint: disable=too-many-arguments              # [R0913]
-# pylint: disable=too-many-nested-blocks          # [R1702]
-# pylint: disable=too-many-locals                 # [R0914]
-# pylint: disable=too-few-public-methods          # [R0903]
-# pylint: disable=no-member                       # [E1101] no member for base
-# pylint: disable=attribute-defined-outside-init  # [W0201]
-# pylint: disable=too-many-boolean-expressions    # [R0916] in if statement
 
 from __future__ import annotations
 
 import hashlib
 import os
-from math import inf
 from pathlib import Path
 
 from asserttool import ic
 from bitstring import BitArray
 from eprint import eprint
 from globalverbose import gvd
+from hashtool import hash_file
 from hashtool import rhash_file
-from hashtool import sha3_256_hash_file
 from phashtool.phashtool import HashAlgorithmError
 from phashtool.phashtool import hash_pdqhash
 
@@ -100,8 +82,9 @@ def generate_truncated_file_hash_sha3_256(
     accept_empty: bool = False,
 ):
     _path = Path(os.fsdecode(path)).resolve()
-    digest = sha3_256_hash_file(
+    digest = hash_file(
         path=_path,
+        algorithm="sha3_256",
     )
     # digest = binascii.unhexlify(digest.digest)
     return digest[0:length]
