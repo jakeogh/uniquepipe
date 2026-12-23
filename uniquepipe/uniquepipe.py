@@ -10,7 +10,7 @@ import click
 from asserttool import ic
 from clicktool import click_add_options
 from clicktool import click_global_options
-from clicktool import tvicgvd
+from clicktool import tvic
 from eprint import eprint
 from globalverbose import gvd
 from mptool import output
@@ -82,13 +82,14 @@ def cli(
     verbose: bool = False,
 ):
 
-    tty, verbose = tvicgvd(
+    tty, verbose = tvic(
         ctx=ctx,
         verbose=verbose,
         verbose_inf=verbose_inf,
         ic=ic,
-        gvd=gvd,
     )
+    if verbose_inf:
+        gvd.enable()
     if images:
         algorithm = "pdqhash"
 
