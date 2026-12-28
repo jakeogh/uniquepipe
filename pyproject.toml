@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uniquepipe"
+version = "0.1"
+description = "pipe filter to pass unique items by hash tracking"
+readme = "README.md"
+authors = [
+    { name = "Justin Keogh", email = "github.com@v6y.net" },
+]
+
+dependencies = [
+    "asserttool @ git+https://github.com/jakeogh/asserttool",
+    "clicktool @ git+https://github.com/jakeogh/clicktool",
+    "eprint @ git+https://github.com/jakeogh/eprint",
+    "globalverbose @ git+https://github.com/jakeogh/globalverbose",
+    "hashtool @ git+https://github.com/jakeogh/hashtool",
+    "mptool @ git+https://github.com/jakeogh/mptool",
+    "phashtool @ git+https://github.com/jakeogh/phashtool",
+    "unmp @ git+https://github.com/jakeogh/unmp",
+    "bitstring",
+    "click",
+]
+license = "ISC"
+requires-python = ">=3.12"
+
+[project.urls]
+Homepage = "https://github.com/jakeogh/uniquepipe"
+
+[project.scripts]
+uniquepipe = "uniquepipe.uniquepipe:cli"
+
+[tool.setuptools]
+include-package-data = true
+zip-safe = false
+
+[tool.setuptools.packages.find]
+include = ["uniquepipe", "uniquepipe.*"]
