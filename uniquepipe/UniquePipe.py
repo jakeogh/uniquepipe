@@ -95,17 +95,17 @@ def generate_pdqhash(
     *,
     length: int,
     algorithm: str,
+    disable_locking: bool,
     accept_empty: bool = False,
-):
+) -> bytes:
     _path = Path(os.fsdecode(path)).resolve()
-    digest = hash_pdqhash(
+    digests = hash_pdqhash(
         path=_path,
         rotations=False,  # todo
     )
-
-    if digest:
-        return digest
-    raise HashAlgorithmError(_path)
+    if digests is None:
+        raise HashAlgorithmError(_path)
+    return digests[0][0]
 
 
 class UniquePipe:
